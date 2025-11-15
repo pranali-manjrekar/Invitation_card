@@ -1,0 +1,180 @@
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Invitation Slider — Polished Editor</title>
+
+  <!-- SwiperJS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js" defer></script>
+
+  <!-- Google fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="logo">Invitation Builder</div>
+      <div class="spacer"></div>
+      <button id="dummyBack" class="ghost">Back</button>
+    </header>
+
+    <main class="main-area">
+      <div class="canvas-wrap">
+        <!-- left arrow (outside the frame) -->
+        <button class="nav-out nav-left" aria-label="Prev slide">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="#3b2b24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+
+        <!-- card frame (9:16) -->
+        <div class="card-frame" id="cardFrame" aria-label="Invitation card frame">
+          <div class="swiper mySwiper">
+            <div class="swiper-wrapper">
+              <!-- Slide 1 -->
+              <div class="swiper-slide" data-index="0">
+                <div class="slide-image" style="background-image: url('https://images.unsplash.com/photo-1728566832561-338f7302b71c?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');">
+                  <div class="text-el" data-id="t1" style="left:50%; top:28%; font-family: 'Pacifico', cursive; font-size:28px; width:75%;">
+We invite you and your family's
+gracious presence and blessing
+                  </div>
+                </div>
+              </div>
+
+              <!-- Slide 2 -->
+              <div class="swiper-slide" data-index="1">
+                <div class="slide-image" style="background-image: url('https://images.unsplash.com/photo-1728566835833-184fa8b13588?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=900&h=1600&fit=crop&auto=format');">
+                  <div class="text-el" data-id="t2" style="left:50%; top:22%; font-size:24px; width:70%;">
+Join us to celebrate this special day
+                  </div>
+                </div>
+              </div>
+
+              <!-- Slide 3 -->
+              <div class="swiper-slide" data-index="2">
+                <div class="slide-image" style="background-image: url('https://images.unsplash.com/photo-1728566826842-a6fcce6f5929?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D://images.unsplash.com/photo-1610391011343-edadef5c2c1c?q=80&w=1935&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');">
+                  <div class="text-el" data-id="t3" style="left:50%; top:32%; font-size:26px; width:72%;">
+Your presence will make it memorable
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            
+            <div class="swiper-pagination"></div>
+          </div>
+        </div>
+
+        
+        <button class="nav-out nav-right" aria-label="Next slide">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="#3b2b24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+
+      
+      <div class="controls-col">
+        <div class="actions">
+          <button id="addTextBtn" class="primary">+ Add Text</button>
+          <button id="addImageBtn" class="ghost">+ Add Image</button>
+        </div>
+
+        
+        <aside id="editorPanel" class="editor-panel hidden" aria-hidden="true">
+          <div class="editor-header">
+            <button id="panelBack" title="Close" class="icon-btn">&#8592;</button>
+            <h3>Edit Text</h3>
+          </div>
+
+          <div class="editor-body">
+            
+            <div class="top-block">
+              <label class="label-inline">Language
+                <select id="langSelect" class="fullwidth">
+                  <option>English</option>
+                  <option>Hindi</option>
+                  <option>Other</option>
+                </select>
+              </label>
+
+              <label class="label-full">Text
+                <textarea id="textContent" rows="5"></textarea>
+              </label>
+            </div>
+
+            
+            <div class="two-col">
+              <label>Font Family
+                <select id="fontFamily">
+                  <option value="Pacifico, cursive">Pacifico</option>
+                  <option value="Georgia, serif">Georgia</option>
+                  <option value="Roboto, sans-serif">Roboto</option>
+                  <option value="Times New Roman, serif">Times New Roman</option>
+                  <option value="Arial, sans-serif">Arial</option>
+                </select>
+              </label>
+
+              <label>Weight
+                <select id="fontWeight">
+                  <option value="400">Regular</option>
+                  <option value="700">Bold</option>
+                  <option value="300">Light</option>
+                </select>
+              </label>
+            </div>
+
+          
+            <div class="four-grid">
+              <label class="small-box">Font Size
+                <input id="fontSize" type="number" min="8" max="200" step="1" />
+              </label>
+
+              <label class="small-box">Color
+                <input id="fontColor" type="color" />
+              </label>
+
+              <label class="small-box">Alignment
+                <select id="alignment">
+                  <option value="left">Left</option>
+                  <option value="center">Center</option>
+                  <option value="right">Right</option>
+                </select>
+              </label>
+
+              <label class="small-box">Line Height
+                <input id="lineHeight" type="number" min="1" max="3" step="0.1" />
+              </label>
+            </div>
+
+            
+            <div class="two-col bottom-row">
+              <label>Choose Start Animation
+                <select id="startAnim">
+                  <option>None</option>
+                  <option>Fade In</option>
+                  <option>Slide Up</option>
+                  <option>Zoom In</option>
+                </select>
+              </label>
+
+              <label>Choose End Animation
+                <select id="endAnim">
+                  <option>None</option>
+                  <option>Fade Out</option>
+                  <option>Slide Down</option>
+                  <option>Zoom Out</option>
+                </select>
+              </label>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>Polished demo — drag and resize text inside the card. Click text to edit (panel updates instantly).</p>
+    </footer>
+  </div>
+</body>
+</html>
